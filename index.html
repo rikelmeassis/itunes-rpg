@@ -189,6 +189,16 @@ tr.r:hover{background:var(--hover)}
 .outb{font-style:normal;display:inline-block;background:#000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:1px 7px;border-radius:4px;vertical-align:1px}
 .xus{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:12px}.xb{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#d8dbe0;margin:6px 0 4px}.xb i{background:#9aa3ad}.xb b{background:#12a65a}
 @media (max-width:640px){.xus{grid-template-columns:1fr}}
+
+.hc{position:relative;display:flex;align-items:center;gap:16px;min-height:112px;padding:22px;border-radius:18px;color:#fff;overflow:hidden;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+.hc:hover{transform:translateY(-2px)}
+.hc .ic{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:30px}
+.hc .tx{min-width:0}.hc .n{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.hc .s{font-size:13.5px;opacity:.9;margin-top:3px}
+.hc .wm{position:absolute;right:-14px;bottom:-22px;font-size:130px;opacity:.14;transform:rotate(-12deg);pointer-events:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i .f{fill:currentColor;stroke:none}
+@media (max-width:720px){#chart{padding-left:6px!important;padding-right:6px!important}.scroll table{transform-origin:0 0}}
 </style>
 </head>
 <body>
@@ -196,6 +206,14 @@ tr.r:hover{background:var(--hover)}
 <a class="hd" href="#/" aria-label="Billboard Charts, all charts"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ab0"/><stop offset="1" stop-color="#a58bff"/></linearGradient></defs><g fill="url(#ng)"><rect x="9" y="4" width="2" height="12.8"/><rect x="18" y="2" width="2" height="12.8"/><path d="M9 4L20 2V5.4L9 7.4Z"/><ellipse cx="7.8" cy="16.8" rx="3.2" ry="2.5"/><ellipse cx="16.8" cy="14.8" rx="3.2" ry="2.5"/></g></svg></div><div><h1>Billboard Charts</h1></div></a>
 <div class="tools" id="tools" hidden><select id="wk" aria-label="Choose week"></select><input id="q" type="search" placeholder="Search" aria-label="Search"></div>
 </div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-itunes" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" class="f"/><circle cx="18" cy="16" r="3" class="f"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" class="f"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
+<symbol id="i-hot100" viewBox="0 0 24 24"><path d="M12 22c3.9 0 7-2.6 7-6.6 0-2.9-1.7-5-3.2-6.9-.9-1.2-1.6-2.4-1.8-4.5-3 1.6-5.4 4.4-6 7.6-.6-.6-1-1.5-1.1-2.6C4.9 10.7 5 13 5 15.4 5 19.4 8.1 22 12 22z" class="f"/></symbol>
+<symbol id="i-bb200" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r=".8" class="f"/><path d="M12 3a9 9 0 0 1 9 9" opacity=".55"/></symbol>
+<symbol id="i-uwc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
+<symbol id="i-ww" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="12" r="5"/><path d="M7 12h10M12 7c1.8 1.6 1.8 8.4 0 10M12 7c-1.8 1.6-1.8 8.4 0 10"/></symbol>
+</defs></svg>
 <main class="wrap" id="home" style="padding:20px 16px 24px"><section class="tiles" id="tiles"></section></main>
 <main class="wrap" id="chart" style="padding:20px 16px 0" hidden>
 <nav class="crumb" id="ct" aria-label="Breadcrumb"></nav>
@@ -510,8 +528,13 @@ function draw(){
  $('#note').innerHTML=`<span class="v up">▲</span> up · <span class="v down">▼</span> down · <span class="v eq">=</span> unchanged · <span class="v new">NEW</span> debut · <span class="v re">RE</span> re-entry · <span class="star">★</span> new peak. Peak and weeks count from the first week on record (${c.weeks[0].date}). Click ${c.noun} for details.`;
 }
 function renderHome(){
- $('#tiles').innerHTML=['itunes','radio','hot100','bb200','uwc','ww'].map(k=>{const c=CH[k],w=c.weeks[dw(c)],t=w.out[0];
-  return`<a class="tile" href="#/${k}"><div class="band" style="background:linear-gradient(135deg,${c.c1},${c.c2})"><div class="tn">${c.name}</div><div class="ts">${c.sub}</div></div><div class="tb"><small>Number 1</small><div class="t1"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div><small>Week of ${w.date}${w.demo?' · example data':''}</small></div></a>`}).join('')}
+ const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+ $('#tiles').innerHTML=['itunes','radio','hot100','bb200','uwc','ww'].map(k=>{const c=CH[k];
+  return`<a class="hc" href="#/${k}" style="background:linear-gradient(135deg,${c.c1},${c.c2})"><div class="ic">${ic(k)}</div><div class="tx"><div class="n">${c.name}</div><div class="s">${c.sub}</div></div><span class="wm">${ic(k)}</span></a>`}).join('')}
+function fit(){const sc=document.querySelector('.scroll'),t=sc&&sc.querySelector('table');if(!t)return;t.style.zoom='';
+ if(innerWidth>720||$('#chart').hidden)return;
+ const av=sc.clientWidth-(sc.classList.contains('tl')||sc.classList.contains('rd')?20:2),nat=t.offsetWidth;
+ if(nat>av)t.style.zoom=(av/nat).toFixed(4)}
 function route(){
  const k=(location.hash||'#/').replace(/^#\/?/,'');const ok=!!CH[k];
  document.documentElement.dataset.view=ok?k:'home';
@@ -519,6 +542,8 @@ function route(){
  if(ok){cur=k;$('#q').value='';fillWeeks();draw();document.title=CH[k].name+' · Billboard Charts'}
  else{renderHome();document.title='Billboard Charts'}
  window.scrollTo(0,0)}
+const _draw=draw;draw=function(){_draw.apply(this,arguments);fit()};
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));
 addEventListener('hashchange',route);
 route();
 </script>
